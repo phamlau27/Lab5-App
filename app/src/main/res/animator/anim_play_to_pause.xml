@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="400"
+    android:propertyName="pathData"
+    android:valueFrom="M8,5 L19,12 L8,19 Z"
+    android:valueTo="M6,5 L10,5 L10,19 L6,19 Z M14,5 L18,5 L18,19 L14,19 Z"
+    android:valueType="pathType" />
