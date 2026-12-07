@@ -1,5 +1,6 @@
 package com.example.lab5.bai6;
 
+import android.graphics.drawable.Animatable;
 import android.graphics.drawable.AnimatedVectorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -8,9 +9,9 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.lab5.R;
@@ -65,6 +66,17 @@ public class Bai6Activity extends AppCompatActivity {
                     isLiked = false;
                     Toast.makeText(this, "Bỏ Thích! (AVD Reset)", Toast.LENGTH_SHORT).show();
                 }
+            } else if (drawable instanceof Animatable) {
+                Animatable avd = (Animatable) drawable;
+                if (!isLiked) {
+                    avd.start();
+                    isLiked = true;
+                    Toast.makeText(this, "Đã Thích! (AVD Start)", Toast.LENGTH_SHORT).show();
+                } else {
+                    avd.stop();
+                    isLiked = false;
+                    Toast.makeText(this, "Bỏ Thích! (AVD Stop)", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
@@ -73,6 +85,14 @@ public class Bai6Activity extends AppCompatActivity {
             Drawable drawable = ivAvdPlayPause.getDrawable();
             if (drawable instanceof AnimatedVectorDrawable) {
                 AnimatedVectorDrawable avd = (AnimatedVectorDrawable) drawable;
+                if (avd.isRunning()) {
+                    avd.stop();
+                }
+                avd.start();
+                isPlaying = !isPlaying;
+                Toast.makeText(this, isPlaying ? "Pause (Morphing)" : "Play (Morphing)", Toast.LENGTH_SHORT).show();
+            } else if (drawable instanceof Animatable) {
+                Animatable avd = (Animatable) drawable;
                 if (avd.isRunning()) {
                     avd.stop();
                 }
@@ -93,6 +113,17 @@ public class Bai6Activity extends AppCompatActivity {
                     Toast.makeText(this, "Hoàn tất! (Loading -> Check)", Toast.LENGTH_SHORT).show();
                 } else {
                     avd.reset();
+                    isCompleted = false;
+                    Toast.makeText(this, "Đang tải... (Reset)", Toast.LENGTH_SHORT).show();
+                }
+            } else if (drawable instanceof Animatable) {
+                Animatable avd = (Animatable) drawable;
+                if (!isCompleted) {
+                    avd.start();
+                    isCompleted = true;
+                    Toast.makeText(this, "Hoàn tất! (Loading -> Check)", Toast.LENGTH_SHORT).show();
+                } else {
+                    avd.stop();
                     isCompleted = false;
                     Toast.makeText(this, "Đang tải... (Reset)", Toast.LENGTH_SHORT).show();
                 }
@@ -128,7 +159,7 @@ public class Bai6Activity extends AppCompatActivity {
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
-                // Trigger staggered entry animation on current fragment
+                // Trigger staggered entry animation on current fragment if available
                 Fragment fragment = getSupportFragmentManager().findFragmentByTag("f" + position);
                 if (fragment instanceof Bai6Fragment) {
                     ((Bai6Fragment) fragment).startStaggeredAnimation();
