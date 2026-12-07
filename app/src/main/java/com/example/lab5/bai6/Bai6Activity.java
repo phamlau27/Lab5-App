@@ -1,7 +1,6 @@
 package com.example.lab5.bai6;
 
 import android.graphics.drawable.Animatable;
-import android.graphics.drawable.AnimatedVectorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
@@ -11,7 +10,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
-import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.lab5.R;
@@ -52,83 +50,60 @@ public class Bai6Activity extends AppCompatActivity {
     }
 
     private void setupAVD() {
-        // 1. Heart Like AVD
+        // 1. Nút Like (Trái tim phình to & đổi màu đỏ -> xám)
         ivAvdLike.setOnClickListener(v -> {
-            Drawable drawable = ivAvdLike.getDrawable();
-            if (drawable instanceof AnimatedVectorDrawable) {
-                AnimatedVectorDrawable avd = (AnimatedVectorDrawable) drawable;
-                if (!isLiked) {
-                    avd.start();
-                    isLiked = true;
-                    Toast.makeText(this, "Đã Thích! (AVD Start)", Toast.LENGTH_SHORT).show();
-                } else {
-                    avd.reset();
-                    isLiked = false;
-                    Toast.makeText(this, "Bỏ Thích! (AVD Reset)", Toast.LENGTH_SHORT).show();
-                }
-            } else if (drawable instanceof Animatable) {
-                Animatable avd = (Animatable) drawable;
-                if (!isLiked) {
-                    avd.start();
-                    isLiked = true;
-                    Toast.makeText(this, "Đã Thích! (AVD Start)", Toast.LENGTH_SHORT).show();
-                } else {
-                    avd.stop();
-                    isLiked = false;
-                    Toast.makeText(this, "Bỏ Thích! (AVD Stop)", Toast.LENGTH_SHORT).show();
-                }
+            if (!isLiked) {
+                ivAvdLike.setImageResource(R.drawable.avd_heart_like);
+                startAnimatable(ivAvdLike.getDrawable());
+                isLiked = true;
+                Toast.makeText(this, "Đã Thích! (Phình to & Đổi màu đỏ)", Toast.LENGTH_SHORT).show();
+            } else {
+                ivAvdLike.setImageResource(R.drawable.avd_heart_unlike);
+                startAnimatable(ivAvdLike.getDrawable());
+                isLiked = false;
+                Toast.makeText(this, "Bỏ Thích! (Đổi về màu xám)", Toast.LENGTH_SHORT).show();
             }
         });
 
-        // 2. Play ↔ Pause AVD
+        // 2. Nút Play ↔ Pause (Biến hình morphing pathData)
         ivAvdPlayPause.setOnClickListener(v -> {
-            Drawable drawable = ivAvdPlayPause.getDrawable();
-            if (drawable instanceof AnimatedVectorDrawable) {
-                AnimatedVectorDrawable avd = (AnimatedVectorDrawable) drawable;
-                if (avd.isRunning()) {
-                    avd.stop();
-                }
-                avd.start();
-                isPlaying = !isPlaying;
-                Toast.makeText(this, isPlaying ? "Pause (Morphing)" : "Play (Morphing)", Toast.LENGTH_SHORT).show();
-            } else if (drawable instanceof Animatable) {
-                Animatable avd = (Animatable) drawable;
-                if (avd.isRunning()) {
-                    avd.stop();
-                }
-                avd.start();
-                isPlaying = !isPlaying;
-                Toast.makeText(this, isPlaying ? "Pause (Morphing)" : "Play (Morphing)", Toast.LENGTH_SHORT).show();
+            if (!isPlaying) {
+                ivAvdPlayPause.setImageResource(R.drawable.avd_play_to_pause);
+                startAnimatable(ivAvdPlayPause.getDrawable());
+                isPlaying = true;
+                Toast.makeText(this, "Play ➔ Pause (Morphing)", Toast.LENGTH_SHORT).show();
+            } else {
+                ivAvdPlayPause.setImageResource(R.drawable.avd_pause_to_play);
+                startAnimatable(ivAvdPlayPause.getDrawable());
+                isPlaying = false;
+                Toast.makeText(this, "Pause ➔ Play (Morphing)", Toast.LENGTH_SHORT).show();
             }
         });
 
-        // 3. Loading to Check AVD
+        // 3. Đang tải → Hoàn tất (Loading ring -> Checkmark xanh)
         ivAvdLoading.setOnClickListener(v -> {
-            Drawable drawable = ivAvdLoading.getDrawable();
-            if (drawable instanceof AnimatedVectorDrawable) {
-                AnimatedVectorDrawable avd = (AnimatedVectorDrawable) drawable;
-                if (!isCompleted) {
-                    avd.start();
-                    isCompleted = true;
-                    Toast.makeText(this, "Hoàn tất! (Loading -> Check)", Toast.LENGTH_SHORT).show();
-                } else {
-                    avd.reset();
-                    isCompleted = false;
-                    Toast.makeText(this, "Đang tải... (Reset)", Toast.LENGTH_SHORT).show();
-                }
-            } else if (drawable instanceof Animatable) {
-                Animatable avd = (Animatable) drawable;
-                if (!isCompleted) {
-                    avd.start();
-                    isCompleted = true;
-                    Toast.makeText(this, "Hoàn tất! (Loading -> Check)", Toast.LENGTH_SHORT).show();
-                } else {
-                    avd.stop();
-                    isCompleted = false;
-                    Toast.makeText(this, "Đang tải... (Reset)", Toast.LENGTH_SHORT).show();
-                }
+            if (!isCompleted) {
+                ivAvdLoading.setImageResource(R.drawable.avd_loading_to_check);
+                startAnimatable(ivAvdLoading.getDrawable());
+                isCompleted = true;
+                Toast.makeText(this, "Hoàn tất! (Hiện dấu tích)", Toast.LENGTH_SHORT).show();
+            } else {
+                ivAvdLoading.setImageResource(R.drawable.avd_check_to_loading);
+                startAnimatable(ivAvdLoading.getDrawable());
+                isCompleted = false;
+                Toast.makeText(this, "Đang tải lại...", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void startAnimatable(Drawable drawable) {
+        if (drawable instanceof Animatable) {
+            Animatable animatable = (Animatable) drawable;
+            if (animatable.isRunning()) {
+                animatable.stop();
+            }
+            animatable.start();
+        }
     }
 
     private void setupOnboarding() {
@@ -140,10 +115,10 @@ public class Bai6Activity extends AppCompatActivity {
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                 super.onPageScrolled(position, positionOffset, positionOffsetPixels);
 
-                // Smooth Dot indicator animation based on exact positionOffset
+                // Indicator dots trượt/giãn nở/đổi màu theo positionOffset ngón tay vuốt
                 updateDots(position, positionOffset);
 
-                // Smooth fade out for Skip button when nearing/reaching last page
+                // Nút "Bỏ qua" (Skip) mờ dần khi vuốt đến trang cuối
                 if (position == 1) {
                     btnSkip.setAlpha(1.0f - positionOffset);
                     btnSkip.setVisibility(View.VISIBLE);
@@ -159,7 +134,7 @@ public class Bai6Activity extends AppCompatActivity {
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
-                // Trigger staggered entry animation on current fragment if available
+                // Trigger staggered entry animation (so le 100ms) khi chọn trang
                 Fragment fragment = getSupportFragmentManager().findFragmentByTag("f" + position);
                 if (fragment instanceof Bai6Fragment) {
                     ((Bai6Fragment) fragment).startStaggeredAnimation();
@@ -191,7 +166,6 @@ public class Bai6Activity extends AppCompatActivity {
     }
 
     private void setDotState(View dot, float factor) {
-        // Morph width from 8dp (inactive) to 24dp (active)
         int minWidthDp = 8;
         int maxWidthDp = 24;
         int widthDp = (int) (minWidthDp + (maxWidthDp - minWidthDp) * factor);
